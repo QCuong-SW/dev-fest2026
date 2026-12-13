@@ -1,0 +1,16 @@
+{
+  "name": "snack-quest",
+  "version": "1.0.0",
+  "description": "Snack Quest - Visual snack picker with photo cards, category filters, and Surprise me",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
