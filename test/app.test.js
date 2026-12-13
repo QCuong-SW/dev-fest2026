@@ -87,12 +87,17 @@ test('All 9 local snack photos exist on disk and are served over HTTP', async ()
   }
 });
 
-test('Acceptance check: HTML/CSS/JS load cleanly and unknown routes return JSON 404', async () => {
+test('Acceptance check: HTML/CSS/JS load cleanly, /healthz is ok, and unknown routes return JSON 404', async () => {
   const htmlRes = await fetch(`${baseUrl}/`);
   assert.equal(htmlRes.status, 200);
   const html = await htmlRes.text();
   assert.match(html, /Snack Quest/);
   assert.match(html, /Surprise me/);
+
+  const healthRes = await fetch(`${baseUrl}/healthz`);
+  assert.equal(healthRes.status, 200);
+  const health = await healthRes.json();
+  assert.equal(health.status, 'ok');
 
   const notFoundRes = await fetch(`${baseUrl}/does-not-exist`);
   assert.equal(notFoundRes.status, 404);

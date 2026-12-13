@@ -13,6 +13,10 @@ export function createApp() {
   app.disable('x-powered-by');
   app.use(express.static(PUBLIC_DIR));
 
+  app.get('/healthz', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+  });
+
   app.get('/get', (req, res) => {
     const requestedCategory = typeof req.query.category === 'string'
       ? req.query.category.trim()
